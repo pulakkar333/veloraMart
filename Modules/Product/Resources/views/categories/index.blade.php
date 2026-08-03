@@ -38,7 +38,6 @@
 
         .card {
             border: none;
-            border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
             transition: box-shadow 0.3s ease;
             background: #ffffff;
@@ -230,9 +229,6 @@
                                 <h4 class="mb-0 font-weight-bold" style="color: #1f2937;">
                                     <i class="bi bi-tags-fill" style="color: #22c55e;"></i> Product Categories
                                 </h4>
-                                <p class="text-muted mb-0" style="font-size: 0.9rem;">
-                                    <i class="bi bi-dot" style="color: #f97316;"></i> Organize your grocery items
-                                </p>
                             </div>
                             <button type="button" class="btn btn-grocery" data-toggle="modal" data-target="#categoryCreateModal">
                                 Add Category <i class="bi bi-plus-circle"></i>

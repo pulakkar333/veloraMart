@@ -235,7 +235,7 @@
                             <i class="bi bi-box-seam-fill"></i> Product Inventory
                         </h5>
                         <a href="{{ route('products.create') }}" class="btn btn-grocery">
-                            Add Product <i class="bi bi-plus-circle"></i>
+                            Add Product 
                         </a>
                     </div>
                     <div class="card-body">

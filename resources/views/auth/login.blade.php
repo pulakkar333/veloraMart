@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -8,10 +9,11 @@
     <title>Login | Velora Grocery</title>
 
     <!-- Favicon -->
-    <link rel="icon" href="{{ asset('images/favicon.png') }}">  
+    <link rel="icon" href="{{ asset('images/favicon.png') }}">
 
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
 
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -31,22 +33,30 @@
             min-height: 100vh;
             display: flex;
             background: #f8fafc;
-            overflow: hidden;
+            /* overflow: hidden; */
+            /* removed to allow scrolling */
         }
 
         /* ── Split Container ── */
         .split-container {
             display: flex;
             width: 100%;
-            height: 100vh;
+            min-height: 100vh;
+            /* allows container to grow if content overflows */
+            flex-wrap: wrap;
+            /* ensures stacking on small screens */
         }
 
-        /* ── Left Panel (Real Image) ── */
+        /* ── Left Panel (Image) ── */
         .image-panel {
-            flex: 0 0 50%;
-            height: 100vh;
+            flex: 1 1 50%;
+            /* takes 50% width, but will wrap on smaller screens */
+            min-height: 40vh;
+            /* ensures image is visible even on small devices */
             position: relative;
             overflow: hidden;
+            background: #1a3a1a;
+            /* fallback colour while image loads */
         }
 
         .image-panel .real-image {
@@ -71,14 +81,16 @@
             left: 3rem;
             z-index: 2;
             color: #fff;
+            max-width: 80%;
         }
 
         .image-panel .brand-overlay h1 {
             font-size: 2.8rem;
             font-weight: 800;
             letter-spacing: -0.02em;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
             margin: 0;
+            line-height: 1.1;
         }
 
         .image-panel .brand-overlay h1 span {
@@ -90,18 +102,19 @@
             opacity: 0.85;
             font-weight: 300;
             margin-top: 0.2rem;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
         }
 
-        /* ── Right Panel (White Gorgeous Card) ── */
+        /* ── Right Panel (Login Card) ── */
         .login-panel {
-            flex: 0 0 50%;
-            height: 100vh;
+            flex: 1 1 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             background: #f8fafc;
             padding: 2rem;
+            min-height: 60vh;
+            /* ensures enough space for the card */
         }
 
         .login-card {
@@ -112,6 +125,8 @@
             padding: 2.8rem 2.4rem;
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.02);
             transition: box-shadow 0.4s ease;
+            margin: auto;
+            /* centers within panel */
         }
 
         .login-card:hover {
@@ -188,7 +203,7 @@
             margin-top: 0.2rem;
         }
 
-        /* ── Form elements ── */
+        /* ── Form elements (unchanged) ── */
         .alert {
             padding: 0.8rem 1rem;
             border-radius: 14px;
@@ -317,6 +332,8 @@
             align-items: center;
             justify-content: space-between;
             margin: 0.25rem 0 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.3rem;
         }
 
         .form-options .remember-me {
@@ -449,7 +466,9 @@
         }
 
         @keyframes spin {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         .form-actions .btn-secondary {
@@ -503,10 +522,11 @@
         .social-login {
             display: flex;
             gap: 0.6rem;
+            flex-wrap: wrap;
         }
 
         .social-login .social-btn {
-            flex: 1;
+            flex: 1 1 auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -534,9 +554,17 @@
             font-size: 1rem;
         }
 
-        .social-login .social-btn.google i { color: #ea4335; }
-        .social-login .social-btn.facebook i { color: #1877f2; }
-        .social-login .social-btn.apple i { color: #1f2937; }
+        .social-login .social-btn.google i {
+            color: #ea4335;
+        }
+
+        .social-login .social-btn.facebook i {
+            color: #1877f2;
+        }
+
+        .social-login .social-btn.apple i {
+            color: #1f2937;
+        }
 
         .footer-text {
             text-align: center;
@@ -566,60 +594,126 @@
         @media (max-width: 992px) {
             .split-container {
                 flex-direction: column;
-                height: auto;
                 min-height: 100vh;
             }
+
             .image-panel {
-                flex: 0 0 auto;
-                height: 40vh;
+                flex: 0 0 40vh;
+                /* fixed height on tablet */
                 width: 100%;
             }
+
             .login-panel {
-                flex: 0 0 auto;
-                height: auto;
-                width: 100%;
+                flex: 1 1 auto;
                 padding: 2rem 1.5rem;
                 min-height: 60vh;
             }
+
             .login-card {
                 padding: 2rem 1.5rem;
                 max-width: 100%;
             }
+
             .image-panel .brand-overlay {
                 bottom: 1.5rem;
                 left: 1.5rem;
             }
+
             .image-panel .brand-overlay h1 {
-                font-size: 2rem;
+                font-size: 2.2rem;
             }
         }
 
         @media (max-width: 576px) {
             .image-panel {
-                height: 30vh;
+                flex: 0 0 30vh;
             }
+
+            .login-panel {
+                padding: 1.5rem 1rem;
+                min-height: 70vh;
+            }
+
             .login-card {
                 padding: 1.5rem 1rem;
             }
+
+            .login-card .logo-wrapper .logo-icon {
+                padding: 0.2rem 1rem 0.2rem 0.6rem;
+            }
+
+            .login-card .logo-wrapper .logo-icon i {
+                font-size: 1.4rem;
+            }
+
+            .login-card .logo-wrapper .logo-icon .logo-text {
+                font-size: 1.2rem;
+            }
+
+            .login-card .card-header-text h2 {
+                font-size: 1.3rem;
+            }
+
             .form-actions {
                 flex-direction: column;
                 align-items: stretch;
             }
+
             .form-actions .btn-secondary {
                 margin-left: 0;
                 justify-content: center;
             }
+
             .form-actions .btn-primary {
                 width: 100%;
                 justify-content: center;
             }
+
             .social-login {
                 flex-direction: column;
             }
+
             .form-options {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 0.3rem;
+                gap: 0.5rem;
+            }
+
+            .image-panel .brand-overlay h1 {
+                font-size: 1.8rem;
+            }
+
+            .image-panel .brand-overlay p {
+                font-size: 0.85rem;
+            }
+
+            .image-panel .brand-overlay {
+                bottom: 1rem;
+                left: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .login-card {
+                padding: 1.2rem 0.8rem;
+            }
+
+            .login-panel {
+                padding: 0.8rem;
+            }
+
+            .input-group .form-control {
+                font-size: 0.85rem;
+                padding: 0.6rem 0.6rem;
+            }
+
+            .input-group .input-icon {
+                padding-left: 0.6rem;
+                font-size: 0.9rem;
+            }
+
+            .input-group .toggle-password {
+                padding-right: 0.6rem;
             }
         }
     </style>
@@ -629,10 +723,11 @@
 
     <div class="split-container">
 
-        <!-- ─── Left Panel: Real Image ─── -->
+        <!-- ─── Left Panel: Bangladeshi Grocery Market ─── -->
         <div class="image-panel">
-            <!-- Real grocery store image from Unsplash -->
-            <img class="real-image" src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Fresh Grocery Store" loading="lazy">
+            <img class="real-image"
+                src="https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+                alt="Bangladesh Grocery Market" loading="lazy">
             <div class="overlay-gradient"></div>
             <div class="brand-overlay">
                 <h1>Velora<span>Mart</span></h1>
@@ -662,18 +757,18 @@
                 </div>
 
                 <!-- Alert -->
-                @if(Session::has('account_deactivated'))
-                <div class="alert" role="alert">
-                    <i class="bi bi-exclamation-triangle-fill"></i>
-                    {{ Session::get('account_deactivated') }}
-                </div>
+                @if (Session::has('account_deactivated'))
+                    <div class="alert" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        {{ Session::get('account_deactivated') }}
+                    </div>
                 @endif
 
-                @if(Session::has('success'))
-                <div class="alert alert-success" role="alert">
-                    <i class="bi bi-check-circle-fill"></i>
-                    {{ Session::get('success') }}
-                </div>
+                @if (Session::has('success'))
+                    <div class="alert alert-success" role="alert">
+                        <i class="bi bi-check-circle-fill"></i>
+                        {{ Session::get('success') }}
+                    </div>
                 @endif
 
                 <!-- Form -->
@@ -684,22 +779,15 @@
                     <div class="form-group" style="margin-bottom:1rem;">
                         <div class="input-group @error('email') has-error @enderror">
                             <span class="input-icon"><i class="bi bi-envelope"></i></span>
-                            <input
-                            id="email"
-                            type="email"
-                            class="form-control @error('email') is-invalid @enderror"
-                            name="email"
-                            value="{{ old('email') }}"
-                            placeholder="Email address"
-                            autocomplete="email"
-                            autofocus
-                            required
-                            >
+                            <input id="email" type="email"
+                                class="form-control @error('email') is-invalid @enderror" name="email"
+                                value="{{ old('email') }}" placeholder="Email address" autocomplete="email" autofocus
+                                required>
                         </div>
                         @error('email')
-                        <div class="input-error">
-                            <i class="bi bi-dot"></i> {{ $message }}
-                        </div>
+                            <div class="input-error">
+                                <i class="bi bi-dot"></i> {{ $message }}
+                            </div>
                         @enderror
                     </div>
 
@@ -707,23 +795,18 @@
                     <div class="form-group" style="margin-bottom:1rem;">
                         <div class="input-group @error('password') has-error @enderror">
                             <span class="input-icon"><i class="bi bi-key"></i></span>
-                            <input
-                            id="password"
-                            type="password"
-                            class="form-control @error('password') is-invalid @enderror"
-                            name="password"
-                            placeholder="Password"
-                            autocomplete="current-password"
-                            required
-                            >
-                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Toggle password visibility">
+                            <input id="password" type="password"
+                                class="form-control @error('password') is-invalid @enderror" name="password"
+                                placeholder="Password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-password" id="togglePassword"
+                                aria-label="Toggle password visibility">
                                 <i class="bi bi-eye-slash" id="toggleIcon"></i>
                             </button>
                         </div>
                         @error('password')
-                        <div class="input-error">
-                            <i class="bi bi-dot"></i> {{ $message }}
-                        </div>
+                            <div class="input-error">
+                                <i class="bi bi-dot"></i> {{ $message }}
+                            </div>
                         @enderror
                     </div>
 
@@ -771,7 +854,8 @@
 
                 <!-- Footer -->
                 <p class="footer-text">
-                    <span class="heart"></span> Velora Technologies Ltd. &middot; <a href="#">Neighborhood Grocer</a>
+                    <span class="heart"></span> Velora Technologies Ltd. &middot; <a href="#">Neighborhood
+                        Grocer</a>
                 </p>
 
             </div><!-- /login-card -->
@@ -833,7 +917,7 @@
 
             email.addEventListener('focus', function() {
                 if (submitBtn.disabled) resetUI();
-            });fff
+            });
             password.addEventListener('focus', function() {
                 if (submitBtn.disabled) resetUI();
             });
@@ -844,4 +928,5 @@
     </script>
 
 </body>
+
 </html>

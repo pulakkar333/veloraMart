@@ -14,18 +14,21 @@ use Modules\Purchase\Entities\PurchaseDetail;
 use Modules\Purchase\Entities\PurchasePayment;
 use Modules\Purchase\Http\Requests\StorePurchaseRequest;
 use Modules\Purchase\Http\Requests\UpdatePurchaseRequest;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class PurchaseController extends Controller
 {
 
-    public function index(PurchaseDataTable $dataTable) {
+    public function index(PurchaseDataTable $dataTable)
+    {
         abort_if(Gate::denies('access_purchases'), 403);
 
         return $dataTable->render('purchase::index');
     }
 
 
-    public function create() {
+    public function create()
+    {
         abort_if(Gate::denies('create_purchases'), 403);
 
         Cart::instance('purchase')->destroy();
@@ -34,7 +37,8 @@ class PurchaseController extends Controller
     }
 
 
-    public function store(StorePurchaseRequest $request) {
+    public function store(StorePurchaseRequest $request)
+    {
         DB::transaction(function () use ($request) {
             $due_amount = $request->total_amount - $request->paid_amount;
             if ($due_amount == $request->total_amount) {
@@ -91,7 +95,7 @@ class PurchaseController extends Controller
             if ($purchase->paid_amount > 0) {
                 PurchasePayment::create([
                     'date' => $request->date,
-                    'reference' => 'INV/'.$purchase->reference,
+                    'reference' => 'INV/' . $purchase->reference,
                     'amount' => $purchase->paid_amount,
                     'purchase_id' => $purchase->id,
                     'payment_method' => $request->payment_method
@@ -105,7 +109,8 @@ class PurchaseController extends Controller
     }
 
 
-    public function show(Purchase $purchase) {
+    public function show(Purchase $purchase)
+    {
         abort_if(Gate::denies('show_purchases'), 403);
 
         $supplier = Supplier::findOrFail($purchase->supplier_id);
@@ -114,7 +119,8 @@ class PurchaseController extends Controller
     }
 
 
-    public function edit(Purchase $purchase) {
+    public function edit(Purchase $purchase)
+    {
         abort_if(Gate::denies('edit_purchases'), 403);
 
         $purchase_details = $purchase->purchaseDetails;
@@ -146,7 +152,8 @@ class PurchaseController extends Controller
     }
 
 
-    public function update(UpdatePurchaseRequest $request, Purchase $purchase) {
+    public function update(UpdatePurchaseRequest $request, Purchase $purchase)
+    {
         DB::transaction(function () use ($request, $purchase) {
             $due_amount = $request->total_amount - $request->paid_amount;
             if ($due_amount == $request->total_amount) {
@@ -218,7 +225,8 @@ class PurchaseController extends Controller
     }
 
 
-    public function destroy(Purchase $purchase) {
+    public function destroy(Purchase $purchase)
+    {
         abort_if(Gate::denies('delete_purchases'), 403);
 
         $purchase->delete();
@@ -226,5 +234,18 @@ class PurchaseController extends Controller
         toast('Purchase Deleted!', 'warning');
 
         return redirect()->route('purchases.index');
+    }
+
+    public function pdf($id)
+    {
+        abort_if(Gate::denies('show_purchases'), 403);
+
+        $purchase = Purchase::with('purchaseDetails')->findOrFail($id);
+        $supplier = Supplier::findOrFail($purchase->supplier_id);
+
+        $pdf = Pdf::loadView('purchase::print', compact('purchase', 'supplier'))
+            ->setPaper('a4', 'portrait');
+
+        return $pdf->stream('purchase-details-' . $purchase->reference . '.pdf');
     }
 }

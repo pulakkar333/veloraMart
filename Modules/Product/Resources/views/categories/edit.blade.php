@@ -37,7 +37,6 @@
 
         .card {
             border: none;
-            border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
             transition: box-shadow 0.3s ease;
             background: #ffffff;
@@ -176,9 +175,9 @@
                                 <input class="form-control" type="text" name="category_name" id="category_name" required value="{{ $category->category_name }}" placeholder="e.g. Fresh Fruits">
                             </div>
 
-                            <div class="form-group d-flex flex-wrap align-items-center gap-2 mt-4">
+                            <div class="form-group d-flex flex-wrap align-items-center gap-10 mt-4">
                                 <button type="submit" class="btn btn-grocery">
-                                    <i class="bi bi-check-circle"></i> Update Category
+                                    </i> Update Category
                                 </button>
                                 <a href="{{ route('product-categories.index') }}" class="btn btn-grocery-secondary">
                                     <i class="bi bi-arrow-left"></i> Cancel
