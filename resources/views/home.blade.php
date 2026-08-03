@@ -142,7 +142,7 @@
         }
     </style>
 
-    <div class="container-fluid py-4 dashboard-bg grocery-pattern">
+    <div class="container-fluid dashboard-bg grocery-pattern">
 
         {{-- Status Cards Section --}}
         @can('show_total_stats')
