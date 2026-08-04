@@ -73,6 +73,6 @@
     </div>
 
     <div class="footer-right mfs-auto d-md-down-none">
-        Version <span class="version-badge"><strong>1.1</strong></span>
+        Version <span class="version-badge"><strong>2.0</strong></span>
     </div>
 </footer>
